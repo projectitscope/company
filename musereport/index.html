@@ -23,9 +23,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:11px;bord
 .badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:bold}
 .ok{background:#0d3d28;color:#2ee88c}.wait{background:#3d320d;color:#ffd24d}.prog{background:#0d2f4d;color:#4dc3ff}.pend{background:#3d1530;color:#ff8ad4}
 .bar{height:12px;background:#12283f;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2ee88c,#00d4ff);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.day{background:rgba(13,32,55,.72);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;min-height:150px;animation:rise .8s both}
-.day.today{border-color:#2ee88c;box-shadow:0 0 25px rgba(46,232,140,.25)}.day b{color:#2ee88c}.day p{font-size:12.5px;color:#c7dcee;line-height:1.55}
+.cal-card{position:relative;overflow:hidden;border-radius:4px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));background:linear-gradient(90deg,rgba(0,163,255,.07) 1px,transparent 1px),linear-gradient(rgba(0,163,255,.07) 1px,transparent 1px),linear-gradient(135deg,rgba(2,18,38,.96),rgba(3,28,42,.92) 55%,rgba(2,24,24,.94));background-size:28px 28px,28px 28px,100% 100%;border:1px solid rgba(0,190,255,.45);box-shadow:inset 0 0 0 1px rgba(0,0,0,.65),0 22px 55px rgba(0,0,0,.45);padding:38px 20px 20px}
+.cal-card:before{content:"SCHEDULE // WEEK.OPS";position:absolute;top:12px;right:18px;font:700 10px Verdana;letter-spacing:3px;color:rgba(0,210,255,.62)}
+.cal-card:after{content:"";position:absolute;left:0;top:0;width:110px;height:4px;background:linear-gradient(90deg,#00e676,#00a3ff,transparent)}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.day{position:relative;background:linear-gradient(160deg,rgba(4,24,46,.92),rgba(3,20,34,.88));border:1px solid rgba(0,190,255,.28);border-top:3px solid #00a3ff;padding:16px 15px 14px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));animation:rise .8s both;transition:.3s;min-width:0}
+.day:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.75);box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 18px rgba(0,170,255,.16)}
+.day.today{grid-column:span 2;border-color:#00e676;border-top-color:#00e676;background:linear-gradient(160deg,rgba(0,54,38,.92),rgba(2,26,40,.94));box-shadow:0 0 28px rgba(0,230,118,.22),inset 0 0 30px rgba(0,230,118,.07)}
+.day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(0,190,255,.22);padding-bottom:11px;margin-bottom:12px}
+.day-code{font-size:9px;letter-spacing:2.5px;color:rgba(160,225,255,.55)}
+.day-name{font-size:19px;font-weight:bold;color:#fff;letter-spacing:.5px;line-height:1.15}
+.day-date{font-size:12px;color:#8fc7e8;margin-top:3px;letter-spacing:1px}
+.today-tag{flex:none;background:#00e676;color:#02240f;font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:5px 9px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);box-shadow:0 0 14px rgba(0,230,118,.65)}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;padding:9px 0;border-bottom:1px dashed rgba(160,225,255,.14)}
+.ev:last-child{border-bottom:0;padding-bottom:2px}
+.ev-time{font-size:12px;font-weight:bold;color:#fff;text-align:center;padding:6px 4px;background:linear-gradient(135deg,var(--c),var(--c2));clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);box-shadow:0 0 12px var(--c);white-space:nowrap}
+.ev-title{font-size:13.5px;color:#eaf4ff;line-height:1.4;overflow-wrap:anywhere}
+.ev-net{display:inline-block;margin-top:5px;font-size:9.5px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:var(--c);border:1px solid var(--c);padding:3px 7px;background:rgba(0,0,0,.28)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(0,190,255,.2)}
+.cal-legend span{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#bfe9ff;border:1px solid var(--c);border-left:4px solid var(--c);padding:6px 9px;background:rgba(0,0,0,.25)}
 .flex{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
 a{color:#4dc3ff}footer{color:#7fa3bd;font-size:13px;margin-top:40px;text-align:center}
 .pizza-card{position:relative;overflow:hidden;border-radius:4px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));background:linear-gradient(90deg,rgba(0,163,255,.07) 1px,transparent 1px),linear-gradient(rgba(0,163,255,.07) 1px,transparent 1px),linear-gradient(135deg,rgba(2,18,38,.96),rgba(3,28,42,.92) 55%,rgba(2,24,24,.94));background-size:28px 28px,28px 28px,100% 100%;border:1px solid rgba(0,190,255,.45);box-shadow:inset 0 0 0 1px rgba(0,0,0,.65),0 22px 55px rgba(0,0,0,.45)}
@@ -75,12 +91,12 @@ td,th{padding:10px 9px;max-width:260px;overflow-wrap:anywhere}.badge{white-space
 .legend{width:100%;min-width:0}.leg{grid-template-columns:10px minmax(0,1fr) auto;gap:9px;padding:11px 12px 11px 10px}
 .leg:before{display:none}.leg .nm{font-size:14px}.leg .vl{font-size:11px}.leg .pc{font-size:18px}
 .leg:hover,.leg.hot{transform:translateX(3px)}
-.cal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.day{min-height:0;padding:13px;border-radius:6px}.day p{font-size:12px;overflow-wrap:anywhere}
+.cal-card{padding:36px 12px 14px}.cal-card:before{top:10px;right:12px;font-size:9px;letter-spacing:2px}.cal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.day{padding:14px 12px}.day.today{grid-column:span 2}.day-name{font-size:17px}.ev{grid-template-columns:58px minmax(0,1fr);gap:8px}.ev-title{font-size:13px}
 .seg,.leg{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 footer{font-size:12px;line-height:1.6}
 }
 @media(max-width:430px){
-.grid{grid-template-columns:1fr}.cal{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}.cal{grid-template-columns:1fr}.day.today{grid-column:span 1}
 header{align-items:flex-start}
 .pizza-wrap{width:min(330px,100%)}
 }
@@ -103,7 +119,7 @@ header{align-items:flex-start}
 <div class="card flex pizza-card"><div class="pizza-wrap"><svg viewBox="0 0 320 320" class="donut" id="pizza" role="img" aria-label="Gráfico de audiência por canal"></svg><div class="pizza-center"><div class="pct" id="pcPct"></div><div class="who" id="pcWho"></div><div class="val" id="pcVal"></div></div></div><div class="legend" id="legend"></div></div>
 <p class="sub">Base: seguidores/inscritos verificados (Instagram 900 e LinkedIn company 994 em 14/12; LinkedIn pessoal ~3.000 arredondado pela plataforma; YouTube 7 em 15/12).</p>
 
-<h2>Calendário da semana <span>15–21/12</span></h2><div class="cal" id="cal"></div>
+<h2>Calendário da semana <span>15–21/12</span></h2><div class="cal-card"><div class="cal" id="cal"></div><div class="cal-legend" id="calLegend"></div></div>
 
 <h2>Status de cada tarefa</h2><div class="card"><table id="tarefas"></table></div>
 
@@ -114,20 +130,20 @@ header{align-items:flex-start}
 <footer>IT SCOPE · Transformamos TI em Estratégia · RJ | SP | todo o Brasil · Esta página é atualizada conforme a operação acontece. Peças novas só publicam após aprovação do Vítor.</footer>
 </div>
 <script>
-const D={atualizado:"15/12/2026 às 03:20 (America/Sao_Paulo)",
+const D={atualizado:"15/12/2026 às 04:02 (America/Sao_Paulo)",
 kpis:[["YouTube inscritos",7,"+1 hoje · 11 vídeos novos no ar"],["Instagram seguidores",900,"@itscopeltda · stories diários ativos"],["LinkedIn company",994,"seguidores · página refeita"],["LinkedIn pessoal",3000,"~3 mil · perfil refeito"],["Vídeos aprovados",11,"6 curtos + 5 Shorts · agenda randomizada"],["Carrosséis agendados",4,"21, 23, 28 e 30/12 às 18h30"]],
 redes:[["Instagram @itscopeltda","900 seguidores","Stories 8h/12h30/19h + feed programado","prog","Em operação"],
 ["LinkedIn company","994 seguidores","Vídeo curto sexta ~9h06 (alternando)","prog","Em operação"],
 ["LinkedIn pessoal","~3.000 seguidores","Vídeo ex-funcionário nesta sexta","prog","Em operação"],
 ["YouTube @itscopeltda","7 inscritos","11 vídeos refeitos públicos · Short hoje ~11h19","ok","Crescendo"]],
 pizza:[["LinkedIn pessoal",3000,"#00b7ff","#003fd6"],["LinkedIn company",994,"#00e676","#007a45"],["Instagram",900,"#ff0055","#8e0038"],["YouTube",7,"#ffb300","#d84300"]],
-cal:[["TER 15/12",true,"10h post monitoramento (Instagram)<br>~11h19 Short YouTube<br>18h30 soluções estratégicas v2<br>Stories 8h · 12h30 · 19h"],
-["QUA 16/12",false,"18h30 inovação tecnológica v2<br>~19h reel backup (Instagram)<br>Stories diários"],
-["QUI 17/12",false,"18h30 suporte VIP v2<br>~18h08 Short YouTube<br>Stories diários"],
-["SEX 18/12",false,"~9h06 vídeo LinkedIn pessoal<br>Stories diários"],
-["SÁB 19/12",false,"~11h19 Short YouTube<br>Stories diários"],
-["DOM 20/12",false,"Stories diários<br>Preparação da semana"],
-["SEG 21/12",false,"7h vídeo artístico<br>9h relatório semanal por e-mail<br>15h31 produção de vídeos<br>18h30 carrossel 5 brechas"]],
+cal:[["TER","15/12",true,[["10h00","Instagram","Post monitoramento"],["~11h19","YouTube","Short"],["18h30","Instagram","Soluções estratégicas v2"],["8h·12h30·19h","Stories","Stories diários"]]],
+["QUA","16/12",false,[["18h30","Instagram","Inovação tecnológica v2"],["~19h00","Instagram","Reel backup"],["Diário","Stories","Stories diários"]]],
+["QUI","17/12",false,[["18h30","Instagram","Suporte VIP v2"],["~18h08","YouTube","Short"],["Diário","Stories","Stories diários"]]],
+["SEX","18/12",false,[["~9h06","LinkedIn","Vídeo LinkedIn pessoal"],["Diário","Stories","Stories diários"]]],
+["SÁB","19/12",false,[["~11h19","YouTube","Short"],["Diário","Stories","Stories diários"]]],
+["DOM","20/12",false,[["Diário","Stories","Stories diários"],["—","Operação","Preparação da semana"]]],
+["SEG","21/12",false,[["7h00","Instagram","Vídeo artístico"],["9h00","Relatório","Relatório semanal por e-mail"],["15h31","Operação","Produção de vídeos"],["18h30","Instagram","Carrossel 5 brechas"]]]],
 tarefas:[["Vídeos curtos + Shorts ilustrados","Aprovados por Vítor às 03:09 · sem circuitos, sem card verde","ok","Aprovado"],
 ["YouTube: 11 vídeos refeitos","Públicos, miniaturas v9 nota 10, antigos excluídos","ok","Concluído"],
 ["Post monitoramento","Hoje 10h, arte intacta","wait","Agendado"],
@@ -148,7 +164,9 @@ document.querySelectorAll('.big').forEach(e=>count(e,+e.dataset.v));
 const tbl=(id,rows)=>document.getElementById(id).innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td>${r[3]?`<td><span class="badge ${r[2]}">${r[3]}</span></td>`:''}</tr>`).join('');
 tbl('redes',D.redes.map(r=>[r[0],r[1]+' · '+r[2],r[3],r[4]]));
 tbl('tarefas',D.tarefas);tbl('marcos',D.marcos.map(m=>[m[0],m[1]]));
-document.getElementById('cal').innerHTML=D.cal.map((d,i)=>`<div class="day ${d[1]?'today':''}" style="animation-delay:${i*.07}s"><b>${d[0]}${d[1]?' · HOJE':''}</b><p>${d[2]}</p></div>`).join('');
+const NET={"Instagram":["#ff0055","#8e0038"],"YouTube":["#ff3d00","#8f1d00"],"LinkedIn":["#00b7ff","#003fd6"],"Stories":["#00e676","#007a45"],"Relatório":["#ffb300","#d84300"],"Operação":["#b388ff","#4a148c"]};
+document.getElementById('cal').innerHTML=D.cal.map((d,i)=>`<div class="day ${d[2]?'today':''}" style="animation-delay:${i*.07}s"><div class="day-head"><div><div class="day-code">DAY.0${i+1}</div><div class="day-name">${d[0]}</div><div class="day-date">${d[1]} · 2026</div></div>${d[2]?'<span class="today-tag">HOJE</span>':''}</div>${d[3].map(e=>{const c=NET[e[1]]||NET["Operação"];return `<div class="ev" style="--c:${c[0]};--c2:${c[1]}"><span class="ev-time">${e[0]}</span><span><span class="ev-title">${e[2]}</span><br><span class="ev-net">${e[1]}</span></span></div>`}).join('')}</div>`).join('');
+document.getElementById('calLegend').innerHTML=Object.entries(NET).map(([n,c])=>`<span style="--c:${c[0]}">${n}</span>`).join('');
 document.getElementById('esteira').innerHTML=D.esteira.map(e=>`<p>${e[0]} — <b>${e[1]}%</b></p><div class="bar"><i data-w="${e[1]}"></i></div>`).join('');
 setTimeout(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),300);
 const tot=D.pizza.reduce((a,p)=>a+p[1],0);
