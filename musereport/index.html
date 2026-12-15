@@ -82,6 +82,32 @@ a{color:#4dc3ff}footer{color:#7fa3bd;font-size:13px;margin-top:40px;text-align:c
 .leg .track{grid-column:2/4;height:5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 8px,transparent 8px 11px);overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 .leg .track i{display:block;height:100%;width:0;background:currentColor;box-shadow:0 0 10px currentColor;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
 img{max-width:100%}
+
+/* STATUS TAREFAS HUD */
+.tasks-card{position:relative;overflow:hidden;border-radius:4px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));background:linear-gradient(90deg,rgba(0,163,255,.07) 1px,transparent 1px),linear-gradient(rgba(0,163,255,.07) 1px,transparent 1px),linear-gradient(135deg,rgba(2,18,38,.96),rgba(3,28,42,.92) 55%,rgba(2,24,24,.94));background-size:28px 28px,28px 28px,100% 100%;border:1px solid rgba(0,190,255,.45);box-shadow:inset 0 0 0 1px rgba(0,0,0,.65),0 22px 55px rgba(0,0,0,.45);padding:38px 20px 20px}
+.tasks-card:before{content:"OPS // TASK.STATUS";position:absolute;top:12px;right:18px;font:700 10px Verdana;letter-spacing:3px;color:rgba(0,210,255,.62)}
+.tasks-card:after{content:"";position:absolute;left:0;top:0;width:110px;height:4px;background:linear-gradient(90deg,#00e676,#00a3ff,transparent)}
+.task-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tsum{--c:#00b7ff;position:relative;padding:12px 14px;background:linear-gradient(120deg,rgba(0,0,0,.42),rgba(255,255,255,.03));border:1px solid var(--c);border-left:5px solid var(--c);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.tsum b{display:block;font-size:26px;line-height:1;color:#fff;text-shadow:0 0 14px var(--c)}
+.tsum span{display:block;margin-top:6px;font-size:10px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:var(--c)}
+.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.task{--c:#00b7ff;--c2:#003fd6;position:relative;display:flex;flex-direction:column;gap:9px;padding:16px 15px 14px;background:linear-gradient(155deg,rgba(4,24,46,.95),rgba(3,18,32,.90));border:1px solid rgba(0,190,255,.26);border-top:3px solid var(--c);clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px));animation:rise .65s both;transition:.28s;min-width:0}
+.task:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 16px 34px rgba(0,0,0,.5),0 0 18px rgba(0,170,255,.15)}
+.task:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--c),var(--c2));box-shadow:0 0 12px var(--c)}
+.task-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.task-code{font-size:9px;font-weight:bold;letter-spacing:2.4px;color:rgba(165,228,255,.58)}
+.task-badge{flex:none;font-size:10px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;color:#02101f;background:linear-gradient(120deg,var(--c),var(--c2));color:#fff;padding:5px 10px 5px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);box-shadow:0 0 13px var(--c);white-space:nowrap}
+.task-name{font-size:16px;font-weight:bold;line-height:1.35;color:#fff;overflow-wrap:anywhere}
+.task-det{font-size:12.5px;line-height:1.55;color:#a9c6de;overflow-wrap:anywhere}
+.task-bar{margin-top:auto;height:5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 8px,transparent 8px 11px);clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.task-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c2),var(--c));box-shadow:0 0 10px var(--c)}
+.task-ok{--c:#00e676;--c2:#007a45}.task-wait{--c:#ffb300;--c2:#d84300}.task-pend{--c:#ff0055;--c2:#8e0038}.task-prog{--c:#00b7ff;--c2:#003fd6}
+.tasks-note{margin-top:14px;font-size:12px;line-height:1.6;color:#a9c6de;border-left:3px solid #00b7ff;padding:8px 12px;background:rgba(0,0,0,.25)}
+@media(max-width:900px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}.task-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tasks-card{padding:36px 12px 14px}.tasks-card:before{top:10px;right:12px;font-size:9px;letter-spacing:2px}.task-name{font-size:15px}.task-det{font-size:12px}}
+@media(max-width:520px){.tasks{grid-template-columns:1fr}.task{padding:15px 14px 13px}}
+
 @media(max-width:640px){
 .wrap{padding:18px 12px 44px}
 header{gap:14px}.logo{width:min(190px,58vw)}
@@ -129,7 +155,7 @@ header{align-items:flex-start}
 
 <h2>Calendário da semana <span>15–21/12</span></h2><div class="cal-card"><div class="cal" id="cal"></div><div class="cal-note" id="calNote"></div><div class="cal-legend" id="calLegend"></div></div>
 
-<h2>Status de cada tarefa</h2><div class="card"><table id="tarefas"></table></div>
+<h2>Status de cada tarefa</h2><div class="tasks-card"><div class="task-summary" id="taskSummary"></div><div class="tasks" id="tarefas"></div><div class="tasks-note"><b>Regra definitiva de aprovação:</b> toda postagem ou atividade pede permissão do Vítor, em qualquer rede, horário e data; sem resposta em <b>5 minutos</b>, publica por tolerância e fica registrado. Operação também de madrugada, para público mundial (EN/ES).</div></div>
 
 <h2>Esteira de conteúdo</h2><div class="card" id="esteira"></div>
 
@@ -138,7 +164,7 @@ header{align-items:flex-start}
 <footer>IT SCOPE · Transformamos TI em Estratégia · RJ | SP | todo o Brasil · Esta página é atualizada conforme a operação acontece. Toda postagem pede permissão do Vítor; sem resposta em 5 minutos, publica por tolerância. Operação também de madrugada, para público mundial (EN/ES).</footer>
 </div>
 <script>
-const D={atualizado:"15/12/2026 às 04:35 (America/Sao_Paulo)",
+const D={atualizado:"15/12/2026 às 04:40 (America/Sao_Paulo)",
 kpis:[["YouTube inscritos",7,"+1 hoje · 11 vídeos novos no ar"],["Instagram seguidores",900,"@itscopeltda · stories diários ativos"],["LinkedIn company",994,"seguidores · página refeita"],["LinkedIn pessoal",3000,"~3 mil · perfil refeito"],["Vídeos aprovados",11,"6 curtos + 5 Shorts · agenda randomizada"],["Carrosséis agendados",4,"21, 23, 28 e 30/12 às 18h30"]],
 redes:[["Instagram @itscopeltda","900 seguidores","Stories 8h/12h30/19h + feed programado","prog","Em operação"],
 ["LinkedIn company","994 seguidores","Vídeo curto sexta ~9h06 (alternando)","prog","Em operação"],
@@ -164,7 +190,9 @@ document.getElementById('kpis').innerHTML=D.kpis.map((k,i)=>`<div class="card" s
 document.querySelectorAll('.big').forEach(e=>count(e,+e.dataset.v));
 const tbl=(id,rows)=>document.getElementById(id).innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td>${r[3]?`<td><span class="badge ${r[2]}">${r[3]}</span></td>`:''}</tr>`).join('');
 tbl('redes',D.redes.map(r=>[r[0],r[1]+' · '+r[2],r[3],r[4]]));
-tbl('tarefas',D.tarefas);tbl('marcos',D.marcos.map(m=>[m[0],m[1]+' — '+m[2],m[3]==='Aprovado'?'ok':'wait',m[3]]));
+const TC={ok:['#00e676','Concluído / aprovado',100],wait:['#ffb300','Agendado',65],pend:['#ff0055','Aguardando',30],prog:['#00b7ff','Ativa / em curso',80]};
+document.getElementById('taskSummary').innerHTML=Object.entries(TC).map(([k,v])=>`<div class="tsum" style="--c:${v[0]}"><b>${D.tarefas.filter(t=>t[2]===k).length}</b><span>${v[1]}</span></div>`).join('');
+document.getElementById('tarefas').innerHTML=D.tarefas.map((t,i)=>`<article class="task task-${t[2]}" style="animation-delay:${i*.06}s"><div class="task-top"><span class="task-code">TSK.0${i+1}</span><span class="task-badge">${t[3]}</span></div><div class="task-name">${t[0]}</div><div class="task-det">${t[1]}</div><div class="task-bar"><i style="width:${(TC[t[2]]||TC.prog)[2]}%"></i></div></article>`).join('');tbl('marcos',D.marcos.map(m=>[m[0],m[1]+' — '+m[2],m[3]==='Aprovado'?'ok':'wait',m[3]]));
 const NET={"Instagram":["#ff0055","#8e0038"],"YouTube":["#ff3d00","#8f1d00"],"LinkedIn":["#00b7ff","#003fd6"],"Stories":["#00e676","#007a45"],"Relatório":["#ffb300","#d84300"],"Operação":["#b388ff","#4a148c"]};
 document.getElementById('cal').innerHTML=D.cal.map((d,i)=>`<div class="day ${d[2]?'today':''}" style="animation-delay:${i*.07}s"><div class="day-head"><div><div class="day-code">DAY.0${i+1}</div><div class="day-name">${d[0]}</div><div class="day-date">${d[1]} · 2026</div></div>${d[2]?'<span class="today-tag">HOJE</span>':''}</div>${d[3].map(e=>{const c=NET[e[1]]||NET["Operação"];return `<div class="ev" style="--c:${c[0]};--c2:${c[1]}"><span class="ev-time">${e[0]}</span><span><span class="ev-title">${e[3]}</span><br><span class="ev-fmt">${e[2]}</span> <span class="ev-net">${e[1]}</span><span class="ev-det">${e[4]}</span><span class="st st-${e[5]}">${e[6]}</span></span></div>`}).join('')}</div>`).join('');
 document.getElementById('calNote').innerHTML="<b>Como ler:</b> horário exato = publicação programada; horário com ~ = janela randomizada por rede (tom de humanidade, sem repetir o mesmo post em todas as redes). <b>Stories todos os dias:</b> 08h dica prática, 12h30 repost do feed e 19h pergunta/CTA — tema definido na produção do dia, sem repetir temas recentes. <b>Aprovado</b> = peça já aprovada pelo Vítor. <b>Regra definitiva:</b> toda postagem/atividade pede permissão dele, em qualquer rede, horário e data; se não responder em 5 minutos, publica por tolerância e fica registrado. A operação também roda de madrugada, para público mundial, com frente internacional em inglês e espanhol (EN/ES).";
