@@ -693,6 +693,13 @@
           <label for="contact-message">Descreva sua necessidade</label>
           <textarea id="contact-message" name="message" rows="4" placeholder="Conte-nos brevemente sobre seu projeto ou necessidade de TI..."></textarea>
         </div>
+        <!-- Anti-spam: honeypot (campo oculto; bots preenchem, humanos não) -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+          <label for="contact-gotcha">Não preencha este campo</label>
+          <input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <!-- Anti-spam: aviso do reCAPTCHA v3 (invisível; inserido por features.js quando RECAPTCHA_SITE_KEY estiver configurada) -->
+        <div id="recaptcha-container" class="recaptcha-container"></div>
         <button type="submit" class="btn-submit-form">Enviar Solicitação →</button>
       </form>
     </div>

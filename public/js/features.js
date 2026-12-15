@@ -169,6 +169,54 @@ document.addEventListener('DOMContentLoaded', function() {
   var messageInput = document.getElementById('contact-message');
   var interestSelect = document.getElementById('contact-interest');
 
+  // -------------------------------------------------------------------
+  // ANTI-SPAM: reCAPTCHA v3 (invisível) + honeypot (_gotcha)
+  // Cole abaixo a "Site Key" (chave PÚBLICA) do Google reCAPTCHA **v3**.
+  // A "Secret Key" (privada) NUNCA vai no código: fica só no painel do Formspree
+  // (CAPTCHA solution = "Custom reCAPTCHA V3").
+  // Enquanto estiver vazia, o reCAPTCHA fica desativado no site.
+  // -------------------------------------------------------------------
+  var RECAPTCHA_SITE_KEY = '6LdrAUguAAAAADFIOUKYUUji85vO5NHlbfMBkWea';
+  var recaptchaScriptPromise = null;
+
+  // Carrega o script do Google uma única vez (ao abrir o modal)
+  function ensureRecaptcha() {
+    if (!RECAPTCHA_SITE_KEY) return Promise.resolve();
+    if (recaptchaScriptPromise) return recaptchaScriptPromise;
+
+    // Aviso legal exigido pelo Google, já que o selo flutuante fica oculto via CSS
+    var notice = document.getElementById('recaptcha-container');
+    if (notice && !notice.firstChild) {
+      notice.innerHTML = 'Protegido por reCAPTCHA — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacidade</a> e <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos</a> do Google.';
+    }
+
+    recaptchaScriptPromise = new Promise(function(resolve, reject) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.defer = true;
+      s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(RECAPTCHA_SITE_KEY);
+      s.onload = function() { resolve(); };
+      s.onerror = function() {
+        recaptchaScriptPromise = null;
+        reject(new Error('reCAPTCHA indisponível'));
+      };
+      document.head.appendChild(s);
+    });
+    return recaptchaScriptPromise;
+  }
+
+  // Gera um token novo a cada envio (tokens v3 expiram em ~2 min e são de uso único)
+  function getCaptchaToken() {
+    if (!RECAPTCHA_SITE_KEY) return Promise.resolve('');
+    return ensureRecaptcha().then(function() {
+      return new Promise(function(resolve, reject) {
+        grecaptcha.ready(function() {
+          grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'submit' }).then(resolve, reject);
+        });
+      });
+    });
+  }
+
   function openModal(contextMessage, defaultInterest) {
     if (modalOverlay) {
       if (contextMessage && messageInput) {
@@ -178,6 +226,7 @@ document.addEventListener('DOMContentLoaded', function() {
         interestSelect.value = defaultInterest;
       }
       modalOverlay.classList.add('active');
+      ensureRecaptcha().catch(function() {});
       document.body.style.overflow = 'hidden';
 
       if (typeof gtag === 'function') {
@@ -203,6 +252,10 @@ document.addEventListener('DOMContentLoaded', function() {
   // Ouvintes para todos os botões de CTA da página
   document.querySelectorAll('[data-open-modal], .btn-hero-primary, .btn-hero-secondary, .btn-roi-cta, .btn-nav-cta, .btn-why-cta, .btn-prefooter-cta').forEach(function(btn) {
     btn.addEventListener('click', function(e) {
+      // Links externos (ex.: WhatsApp) seguem o comportamento normal, sem abrir o modal
+      var href = btn.getAttribute('href') || '';
+      if (btn.tagName === 'A' && /wa\.me|whatsapp/i.test(href)) return;
+
       e.preventDefault();
 
       // Se o clique veio da calculadora de ROI, insere o contexto simulado
@@ -245,6 +298,15 @@ document.addEventListener('DOMContentLoaded', function() {
     contactForm.addEventListener('submit', function(e) {
       e.preventDefault();
 
+      // Anti-spam 1: honeypot — humanos não veem o campo; se veio preenchido, é bot.
+      // Finge sucesso e NÃO envia nada ao Formspree.
+      var honeypot = contactForm.querySelector('input[name="_gotcha"]');
+      if (honeypot && honeypot.value) {
+        contactForm.reset();
+        closeModal();
+        return;
+      }
+
       var submitBtn = contactForm.querySelector('button[type="submit"]');
       var originalBtnText = submitBtn ? submitBtn.textContent : 'Enviar Solicitação →';
 
@@ -256,12 +318,17 @@ document.addEventListener('DOMContentLoaded', function() {
       var formData = new FormData(contactForm);
       var formEndpoint = contactForm.getAttribute('action') || 'https://formspree.io/f/xbdnzkzd'; // URL padrão Formspree da IT SCOPE
 
-      fetch(formEndpoint, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
+      getCaptchaToken().then(function(token) {
+        if (token) {
+          formData.set('g-recaptcha-response', token);
         }
+        return fetch(formEndpoint, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
       }).then(function(response) {
         if (response.ok) {
           if (feedbackBox) {

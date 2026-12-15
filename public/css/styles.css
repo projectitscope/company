@@ -2082,6 +2082,29 @@ html {
   color: #fca5a5;
 }
 
+/* ---------- ANTI-SPAM: reCAPTCHA v3 (invisível) ---------- */
+/* Selo flutuante oculto (evita sobrepor o botão do WhatsApp); aviso legal exibido no modal */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+.recaptcha-container {
+  margin: 0 0 14px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #94a3b8;
+  text-align: center;
+  font-family: Verdana, Geneva, sans-serif;
+}
+
+.recaptcha-container:empty {
+  display: none;
+}
+
+.recaptcha-container a {
+  color: #60efff;
+  text-decoration: underline;
+}
 @media screen and (max-width: 992px) {
   .navbar {
     padding: 0 15px;
