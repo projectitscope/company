@@ -26,9 +26,28 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:11px;bord
 .cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
 .day{background:rgba(13,32,55,.72);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;min-height:150px;animation:rise .8s both}
 .day.today{border-color:#2ee88c;box-shadow:0 0 25px rgba(46,232,140,.25)}.day b{color:#2ee88c}.day p{font-size:12.5px;color:#c7dcee;line-height:1.55}
-.flex{display:flex;gap:22px;flex-wrap:wrap;align-items:center}.legend{font-size:14px;line-height:2}
+.flex{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
 a{color:#4dc3ff}footer{color:#7fa3bd;font-size:13px;margin-top:40px;text-align:center}
-.donut{transform:rotate(-90deg)}.seg{transition:stroke-dasharray 1.8s cubic-bezier(.2,.8,.2,1)}
+.pizza-card{position:relative;overflow:hidden;background:radial-gradient(520px 320px at 22% 50%,rgba(0,212,255,.14),transparent 65%),radial-gradient(420px 300px at 88% 20%,rgba(46,232,140,.10),transparent 60%),rgba(13,32,55,.72)}
+.pizza-wrap{position:relative;width:min(340px,86vw);aspect-ratio:1;flex:none;margin:auto}
+.pizza-wrap:before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.16),transparent 62%);filter:blur(18px);animation:halo 4s ease-in-out infinite alternate}
+@keyframes halo{to{transform:scale(1.08);opacity:.65}}
+.donut{width:100%;height:100%;transform:rotate(-90deg);overflow:visible;animation:donutIn 1.2s cubic-bezier(.2,.9,.25,1) both}
+@keyframes donutIn{from{opacity:0;transform:rotate(-150deg) scale(.82)}to{opacity:1;transform:rotate(-90deg) scale(1)}}
+.seg{cursor:pointer;transition:stroke-dasharray 1.6s cubic-bezier(.2,.8,.2,1),stroke-width .35s,opacity .35s,filter .35s}
+.seg.dim{opacity:.28}.seg.hot{stroke-width:56;filter:drop-shadow(0 0 14px currentColor) saturate(1.25)}
+.pizza-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:22%}
+.pizza-center .pct{font-size:clamp(34px,7vw,48px);font-weight:bold;line-height:1;color:#fff;text-shadow:0 4px 24px rgba(0,212,255,.45);transition:.25s}
+.pizza-center .who{margin-top:8px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:#bfe3ff}
+.pizza-center .val{margin-top:4px;font-size:13px;color:#8fb8d4}
+.legend{flex:1;min-width:min(320px,100%);display:flex;flex-direction:column;gap:10px}
+.leg{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:13px 16px;border:1px solid rgba(255,255,255,.10);border-radius:16px;background:rgba(255,255,255,.035);cursor:pointer;transition:.3s}
+.leg:hover,.leg.hot{transform:translateX(6px);border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.leg .sw{width:14px;height:14px;border-radius:5px;box-shadow:0 0 12px currentColor}
+.leg .nm{font-size:15px;color:#eaf4ff}.leg .vl{font-size:12px;color:#8fb8d4;margin-top:2px}
+.leg .pc{font-size:20px;font-weight:bold;color:#fff}
+.leg .track{grid-column:2/4;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.leg .track i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.5s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:640px){.big{font-size:34px}table{font-size:12.5px}}
 </style></head><body><div class="bg"></div><div class="orb" style="width:320px;height:320px;background:#00d4ff;top:-80px;right:-60px"></div><div class="orb" style="width:260px;height:260px;background:#2ee88c;bottom:-60px;left:-60px;animation-delay:-6s"></div>
 <div class="wrap">
@@ -42,7 +61,7 @@ a{color:#4dc3ff}footer{color:#7fa3bd;font-size:13px;margin-top:40px;text-align:c
 <h2>Redes sociais <span>agora</span></h2><div class="card"><table id="redes"></table></div>
 
 <h2>Audiência por canal <span>(pizza)</span></h2>
-<div class="card flex"><svg width="260" height="260" viewBox="0 0 260 260" class="donut" id="pizza"></svg><div class="legend" id="legend"></div></div>
+<div class="card flex pizza-card"><div class="pizza-wrap"><svg viewBox="0 0 320 320" class="donut" id="pizza" role="img" aria-label="Gráfico de audiência por canal"></svg><div class="pizza-center"><div class="pct" id="pcPct"></div><div class="who" id="pcWho"></div><div class="val" id="pcVal"></div></div></div><div class="legend" id="legend"></div></div>
 <p class="sub">Base: seguidores/inscritos verificados (Instagram 900 e LinkedIn company 994 em 14/12; LinkedIn pessoal ~3.000 arredondado pela plataforma; YouTube 7 em 15/12).</p>
 
 <h2>Calendário da semana <span>15–21/12</span></h2><div class="cal" id="cal"></div>
@@ -62,7 +81,7 @@ redes:[["Instagram @itscopeltda","900 seguidores","Stories 8h/12h30/19h + feed p
 ["LinkedIn company","994 seguidores","Vídeo curto sexta ~9h06 (alternando)","prog","Em operação"],
 ["LinkedIn pessoal","~3.000 seguidores","Vídeo ex-funcionário nesta sexta","prog","Em operação"],
 ["YouTube @itscopeltda","7 inscritos","11 vídeos refeitos públicos · Short hoje ~11h19","ok","Crescendo"]],
-pizza:[["LinkedIn pessoal",3000,"#00d4ff"],["LinkedIn company",994,"#2ee88c"],["Instagram",900,"#ff8ad4"],["YouTube",7,"#ffd24d"]],
+pizza:[["LinkedIn pessoal",3000,"#00e5ff","#0066ff"],["LinkedIn company",994,"#2ee88c","#00a86b"],["Instagram",900,"#ff8ad4","#ff4d6d"],["YouTube",7,"#ffd24d","#ff7a00"]],
 cal:[["TER 15/12",true,"10h post monitoramento (Instagram)<br>~11h19 Short YouTube<br>18h30 soluções estratégicas v2<br>Stories 8h · 12h30 · 19h"],
 ["QUA 16/12",false,"18h30 inovação tecnológica v2<br>~19h reel backup (Instagram)<br>Stories diários"],
 ["QUI 17/12",false,"18h30 suporte VIP v2<br>~18h08 Short YouTube<br>Stories diários"],
@@ -94,9 +113,22 @@ tbl('tarefas',D.tarefas);tbl('marcos',D.marcos.map(m=>[m[0],m[1]]));
 document.getElementById('cal').innerHTML=D.cal.map((d,i)=>`<div class="day ${d[1]?'today':''}" style="animation-delay:${i*.07}s"><b>${d[0]}${d[1]?' · HOJE':''}</b><p>${d[2]}</p></div>`).join('');
 document.getElementById('esteira').innerHTML=D.esteira.map(e=>`<p>${e[0]} — <b>${e[1]}%</b></p><div class="bar"><i data-w="${e[1]}"></i></div>`).join('');
 setTimeout(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),300);
-const tot=D.pizza.reduce((a,p)=>a+p[1],0),C=2*Math.PI*95;let off=0,svg='';
-D.pizza.forEach(p=>{const f=p[1]/tot;svg+=`<circle class="seg" cx="130" cy="130" r="95" fill="none" stroke="${p[2]}" stroke-width="42" stroke-dasharray="0 ${C}" stroke-dashoffset="${-off*C}" data-d="${Math.max(f*C-3,2)} ${C}"/>`;off+=f});
-document.getElementById('pizza').innerHTML=svg;
-setTimeout(()=>document.querySelectorAll('.seg').forEach(s=>s.setAttribute('stroke-dasharray',s.dataset.d)),300);
-document.getElementById('legend').innerHTML=D.pizza.map(p=>`<div><span style="color:${p[2]}">●</span> ${p[0]} — <b>${(p[1]/tot*100).toFixed(1).replace('.',',')}%</b> (${p[1].toLocaleString('pt-BR')})</div>`).join('');
+const tot=D.pizza.reduce((a,p)=>a+p[1],0),R=118,C=2*Math.PI*R;let off=0;
+const pct=v=>(v/tot*100).toFixed(1).replace('.',',')+'%';
+let defs='<defs>'+D.pizza.map((p,i)=>`<linearGradient id="g${i}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${p[2]}"/><stop offset="100%" stop-color="${p[3]}"/></linearGradient>`).join('')+'<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
+let shadow='',segs='',shine='';
+D.pizza.forEach((p,i)=>{const f=p[1]/tot,len=Math.max(f*C-5,3);
+shadow+=`<circle cx="160" cy="168" r="${R}" fill="none" stroke="${p[3]}" stroke-width="46" stroke-linecap="round" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off*C}" opacity=".38" filter="url(#soft)"/>`;
+segs+=`<circle class="seg" data-i="${i}" cx="160" cy="160" r="${R}" fill="none" stroke="url(#g${i})" color="${p[2]}" stroke-width="46" stroke-linecap="round" stroke-dasharray="0 ${C}" stroke-dashoffset="${-off*C}" data-d="${len} ${C}"><title>${p[0]} — ${pct(p[1])}</title></circle>`;
+shine+=`<circle cx="160" cy="160" r="${R+15}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${Math.max(len-14,1)} ${C}" stroke-dashoffset="${-off*C-5}" pointer-events="none"/>`;
+off+=f});
+document.getElementById('pizza').innerHTML=defs+`<circle cx="160" cy="160" r="${R}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="50"/>`+shadow+segs+shine+`<circle cx="160" cy="160" r="${R-34}" fill="none" stroke="rgba(0,212,255,.18)" stroke-width="1.5"/><circle cx="160" cy="160" r="${R+34}" fill="none" stroke="rgba(46,232,140,.14)" stroke-width="1.5"/>`;
+setTimeout(()=>document.querySelectorAll('.seg').forEach((s,i)=>setTimeout(()=>s.setAttribute('stroke-dasharray',s.dataset.d),i*160)),250);
+document.getElementById('legend').innerHTML=D.pizza.map((p,i)=>`<div class="leg" data-i="${i}" style="color:${p[2]}"><span class="sw" style="background:linear-gradient(135deg,${p[2]},${p[3]})"></span><span><span class="nm">${p[0]}</span><div class="vl">${p[1].toLocaleString('pt-BR')} seguidores/inscritos</div></span><span class="pc">${pct(p[1])}</span><span class="track"><i data-w="${p[1]/tot*100}" style="background:linear-gradient(90deg,${p[2]},${p[3]})"></i></span></div>`).join('');
+setTimeout(()=>document.querySelectorAll('.leg .track i').forEach(i=>i.style.width=i.dataset.w+'%'),450);
+const center=(big,who,val)=>{pcPct.textContent=big;pcWho.textContent=who;pcVal.textContent=val};
+const reset=()=>{document.querySelectorAll('.seg,.leg').forEach(e=>e.classList.remove('hot','dim'));center(tot.toLocaleString('pt-BR'),'Audiência total','seguidores + inscritos')};
+const hot=i=>{document.querySelectorAll('.seg').forEach(s=>{s.classList.toggle('hot',+s.dataset.i===i);s.classList.toggle('dim',+s.dataset.i!==i)});document.querySelectorAll('.leg').forEach(l=>l.classList.toggle('hot',+l.dataset.i===i));const p=D.pizza[i];center(pct(p[1]),p[0],p[1].toLocaleString('pt-BR')+' seguidores/inscritos')};
+document.querySelectorAll('.seg,.leg').forEach(e=>{e.addEventListener('mouseenter',()=>hot(+e.dataset.i));e.addEventListener('click',()=>hot(+e.dataset.i));e.addEventListener('mouseleave',reset)});
+reset();
 </script></body></html>
